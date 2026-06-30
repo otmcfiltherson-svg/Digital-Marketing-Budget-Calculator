@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Texas Patriotic Marketing Budget Calculator</title>
+    <!-- Loading Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom subtle patriotic stars pattern for header */
+        .patriotic-stars-bg {
+            background-color: #0f172a;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0),
+                              radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        /* Classic July 4th flag stripe accent */
+        .us-flag-accent {
+            background: linear-gradient(90deg, #b91c1c 25%, #ffffff 25%, #ffffff 50%, #b91c1c 50%, #b91c1c 75%, #ffffff 75%);
+            background-size: 40px 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-slate-50">
+
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden border-2 border-red-600 transition-all duration-300">
+        
+        <!-- Header: Deep Patriotic Blue with Animated Stars -->
+        <div class="patriotic-stars-bg p-6 text-center relative border-b-4 border-red-600">
+            <!-- Decorative Flag Stripes Top Accent -->
+            <div class="absolute top-0 left-0 w-full h-1.5 us-flag-accent"></div>
+            
+            <div class="flex justify-center items-center gap-3 mb-2 mt-2">
+                <!-- Left Star -->
+                <svg class="w-6 h-6 text-red-500 fill-current animate-pulse" viewBox="0 0 24 24">
+                    <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z"/>
+                </svg>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white uppercase">
+                    Texas Budget Matrix
+                </h1>
+                <!-- Right Star -->
+                <svg class="w-6 h-6 text-blue-500 fill-current animate-pulse" viewBox="0 0 24 24">
+                    <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z"/>
+                </svg>
+            </div>
+            <p class="text-blue-200 text-sm sm:text-base font-semibold uppercase tracking-wider">
+                ZIP-Localized Texas Business Baseline Model
+            </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+            
+            <!-- Business Type Dropdown -->
+            <div class="space-y-2">
+                <label for="business-type" class="block text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    1. Select Your Texas Business Profile
+                </label>
+                <div class="relative">
+                    <select id="business-type" class="block w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3.5 pr-10 text-slate-700 font-medium shadow-sm transition-all focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none appearance-none cursor-pointer">
+                        <option value="local">Texas Local Services / Trade (Plumbing, HVAC, Legal)</option>
+                        <option value="b2c">Texas B2C / Retail Hub (eCommerce, Stores, Dining)</option>
+                        <option value="b2b">Texas B2B / Professional (Manufacturing, SaaS, Logistics)</option>
+                        <option value="custom">Custom / Other Service...</option>
+                    </select>
+                    <!-- Chevron icon -->
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-slate-500">
+                        <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Custom Service Input (Hidden by default) -->
+            <div id="custom-service-container" class="space-y-2 hidden transition-all duration-300">
+                <label for="custom-service-name" class="block text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-400"></span>
+                    Specify Your Custom Service / Industry
+                </label>
+                <input 
+                    type="text" 
+                    id="custom-service-name" 
+                    class="block w-full rounded-xl border-2 border-slate-200 px-4 py-3.5 text-slate-800 font-semibold placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                    placeholder="e.g., Texas Craft Brewery, Medical Spa, Pool Cleaning"
+                >
+            </div>
+
+            <!-- Manual Annual Revenue Input -->
+            <div class="space-y-2">
+                <label for="annual-revenue" class="block text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                    2. Enter Annual Gross Revenue ($)
+                </label>
+                <div class="relative rounded-xl shadow-sm">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+                        <span class="text-slate-500 font-bold text-lg">$</span>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="annual-revenue" 
+                        class="block w-full rounded-xl border-2 border-slate-200 pl-8 pr-4 py-3.5 text-slate-800 font-bold text-lg placeholder-slate-400 focus:border-red-600 focus:ring-2 focus:ring-red-100 outline-none transition-all"
+                        placeholder="e.g. 750,000"
+                        value="750,000"
+                    >
+                </div>
+                <p class="text-xs text-slate-400 italic">Type in your annual revenue manually. No finicky sliders.</p>
+            </div>
+
+            <!-- Zip Code Input Block -->
+            <div class="space-y-2">
+                <label for="zip-code" class="block text-sm font-bold text-slate-800 uppercase tracking-wide flex items-center gap-2">
+                    <span class="inline-block w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    3. Enter Texas ZIP Code (For Regional Competition Scaling)
+                </label>
+                <div class="relative rounded-xl shadow-sm">
+                    <input 
+                        type="text" 
+                        id="zip-code" 
+                        maxlength="5"
+                        class="block w-full rounded-xl border-2 border-slate-200 px-4 py-3.5 text-slate-800 font-bold text-lg placeholder-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none transition-all"
+                        placeholder="e.g. 75001"
+                        value="75001"
+                    >
+                </div>
+                <!-- Dynamic Geo Feedback Banner -->
+                <div id="zip-feedback" class="p-3 rounded-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300">
+                    <!-- Dynamic Text Injected Via JS -->
+                </div>
+            </div>
+
+            <hr class="border-t-2 border-dashed border-slate-100 my-6">
+
+            <!-- Output Header Banner -->
+            <div class="bg-gradient-to-br from-slate-50 to-blue-50/50 rounded-2xl p-6 border-2 border-blue-100 relative overflow-hidden">
+                <div class="absolute -top-3 -right-3 opacity-10">
+                    <svg class="w-16 h-16 text-blue-900 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z"/>
+                    </svg>
+                </div>
+
+                <div class="text-center relative z-10 space-y-2">
+                    <span id="multiplier-badge" class="text-xs font-extrabold uppercase tracking-widest text-blue-800 bg-blue-100/80 px-3 py-1 rounded-full">
+                        TEXAS BASELINE
+                    </span>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-700 pt-1">
+                        Recommended Monthly Spend
+                    </h3>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-red-600 tracking-tight" id="monthly-total-display">
+                        $0<span class="text-lg font-normal text-slate-500"> / mo</span>
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        Equivalent to an annual target of <strong id="annual-total-display" class="text-slate-700">$0</strong> (<span id="annual-percentage-label">8.5%</span> of total gross revenue)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Channel Allocations (Vertical Cards Layout to prevent overlapping) -->
+            <div class="space-y-4 pt-2">
+                <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-1">
+                    Monthly Allocation Breakdown By Channel
+                </h4>
+
+                <!-- SEO Card -->
+                <div class="bg-white border-2 border-slate-100 hover:border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 font-bold text-sm tracking-tighter border border-blue-100">
+                            SEO
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-800 text-sm">Organic Search & Maps</h5>
+                            <p class="text-xs text-slate-400" id="seo-description">High regional visibility.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline justify-between sm:justify-end gap-4 border-t border-slate-50 sm:border-t-0 pt-2 sm:pt-0">
+                        <span class="text-sm font-bold text-slate-400" id="seo-percentage">40%</span>
+                        <span class="text-lg font-extrabold text-slate-800" id="seo-val">$0</span>
+                    </div>
+                </div>
+
+                <!-- Search Ads Card -->
+                <div class="bg-white border-2 border-slate-100 hover:border-red-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-red-600 font-bold text-sm tracking-tighter border border-red-100">
+                            PPC
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-800 text-sm">Google & Bing Ads</h5>
+                            <p class="text-xs text-slate-400" id="search-description">Direct-intent keyword capture.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline justify-between sm:justify-end gap-4 border-t border-slate-50 sm:border-t-0 pt-2 sm:pt-0">
+                        <span class="text-sm font-bold text-slate-400" id="search-percentage">45%</span>
+                        <span class="text-lg font-extrabold text-slate-800" id="search-val">$0</span>
+                    </div>
+                </div>
+
+                <!-- Social Card -->
+                <div class="bg-white border-2 border-slate-100 hover:border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-700 font-bold text-sm tracking-tighter border border-blue-100">
+                            SOC
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-800 text-sm">Paid Social & Video</h5>
+                            <p class="text-xs text-slate-400" id="social-description">Local awareness & campaigns.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline justify-between sm:justify-end gap-4 border-t border-slate-50 sm:border-t-0 pt-2 sm:pt-0">
+                        <span class="text-sm font-bold text-slate-400" id="social-percentage">10%</span>
+                        <span class="text-lg font-extrabold text-slate-800" id="social-val">$0</span>
+                    </div>
+                </div>
+
+                <!-- Display Ads Card -->
+                <div class="bg-white border-2 border-slate-100 hover:border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm transition-all">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-slate-50 flex items-center justify-center text-slate-600 font-bold text-sm tracking-tighter border border-slate-150">
+                            DSP
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-slate-800 text-sm">Retargeting & Display</h5>
+                            <p class="text-xs text-slate-400" id="display-description">Past visitor follow-up ads.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-baseline justify-between sm:justify-end gap-4 border-t border-slate-50 sm:border-t-0 pt-2 sm:pt-0">
+                        <span class="text-sm font-bold text-slate-400" id="display-percentage">5%</span>
+                        <span class="text-lg font-extrabold text-slate-800" id="display-val">$0</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Decoration stripe -->
+        <div class="h-2.5 us-flag-accent"></div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const businessSelect = document.getElementById('business-type');
+        const customServiceContainer = document.getElementById('custom-service-container');
+        const customServiceName = document.getElementById('custom-service-name');
+        const revenueInput = document.getElementById('annual-revenue');
+        const zipInput = document.getElementById('zip-code');
+        const zipFeedback = document.getElementById('zip-feedback');
+        const multiplierBadge = document.getElementById('multiplier-badge');
+        const annualPercentageLabel = document.getElementById('annual-percentage-label');
+        
+        const monthlyTotalDisplay = document.getElementById('monthly-total-display');
+        const annualTotalDisplay = document.getElementById('annual-total-display');
+
+        const seoPercentLabel = document.getElementById('seo-percentage');
+        const seoValLabel = document.getElementById('seo-val');
+        const seoDesc = document.getElementById('seo-description');
+
+        const searchPercentLabel = document.getElementById('search-percentage');
+        const searchValLabel = document.getElementById('search-val');
+        const searchDesc = document.getElementById('search-description');
+
+        const socialPercentLabel = document.getElementById('social-percentage');
+        const socialValLabel = document.getElementById('social-val');
+        const socialDesc = document.getElementById('social-description');
+
+        const displayPercentLabel = document.getElementById('display-percentage');
+        const displayValLabel = document.getElementById('display-val');
+        const displayDesc = document.getElementById('display-description');
+
+        // Texas Market Baseline Formulas
+        const splits = {
+            local: {
+                seo: 0.40,
+                search: 0.45,
+                display: 0.05,
+                social: 0.10,
+                desc: {
+                    seo: "Heavy maps & local authority.",
+                    search: "Immediate intent high-cost clicks.",
+                    social: "Regional branding & reviews.",
+                    display: "Local retargeting & awareness."
+                }
+            },
+            b2c: {
+                seo: 0.20,
+                search: 0.25,
+                display: 0.15,
+                social: 0.40,
+                desc: {
+                    seo: "E-comm content & product search.",
+                    search: "Product catalog search ads.",
+                    social: "Main driver. Visual campaigns.",
+                    display: "Cart abandonment retargeting."
+                }
+            },
+            b2b: {
+                seo: 0.35,
+                search: 0.40,
+                display: 0.10,
+                social: 0.15,
+                desc: {
+                    seo: "Technical content, trust & blogs.",
+                    search: "Capturing high-intent procurement.",
+                    social: "LinkedIn & executive alignment.",
+                    display: "ABM & industry-specific banners."
+                }
+            },
+            custom: {
+                seo: 0.30,
+                search: 0.30,
+                display: 0.15,
+                social: 0.25,
+                desc: {
+                    seo: "Balanced multi-channel growth framework.",
+                    search: "Balanced multi-channel growth framework.",
+                    social: "Balanced multi-channel growth framework.",
+                    display: "Balanced multi-channel growth framework."
+                }
+            }
+        };
+
+        /**
+         * Analyzes a 5-digit ZIP code to determine Texas regional market competitive tiers.
+         */
+        function getTexasMarketTier(zip) {
+            const cleanZip = zip.trim();
+            
+            if (cleanZip.length !== 5) {
+                return { 
+                    tier: 2, 
+                    name: "Texas Baseline", 
+                    baseline: 0.085, 
+                    bgClass: "bg-slate-100 text-slate-700", 
+                    desc: "Enter a valid 5-digit ZIP to customize regional competition adjustments." 
+                };
+            }
+            
+            if (!cleanZip.startsWith('7')) {
+                return { 
+                    tier: 2, 
+                    name: "Non-Texas ZIP", 
+                    baseline: 0.085, 
+                    bgClass: "bg-red-50 text-red-600 border border-red-200", 
+                    desc: "This ZIP code falls outside of Texas. Restoring standard 8.5% baseline." 
+                };
+            }
+
+            const prefix3 = cleanZip.substring(0, 3);
+
+            // Tier 1 Metros (DFW Core, Houston Metro, Austin, San Antonio) - High Competition
+            const tier1Prefixes = [
+                '750', '751', '752', '753', // DFW Core
+                '760', '761', '762',        // Fort Worth area
+                '770', '772', '773', '774', '775', // Houston area
+                '786', '787',                // Austin Metro
+                '780', '781', '782'         // San Antonio Metro
+            ];
+
+            // Tier 2 Mid-Size Metros (El Paso, Lubbock, RGV, Waco, etc.) - Standard Competition
+            const tier2Prefixes = [
+                '799', // El Paso
+                '785', // McAllen / Brownsville
+                '784', // Corpus Christi
+                '791', '793', '794', '797', // Amarillo, Lubbock, Midland-Odessa
+                '754', '757', '767', '778', '779' // Tyler, Waco, College Station, Victoria
+            ];
+
+            if (tier1Prefixes.includes(prefix3)) {
+                return {
+                    tier: 1,
+                    name: "Tier 1 Texas Metro (High Competition)",
+                    baseline: 0.095,
+                    bgClass: "bg-red-50 text-red-700 border border-red-200",
+                    desc: "DFW, Houston, Austin, or San Antonio. High CPC rates require 9.5% allocation."
+                };
+            } else if (tier2Prefixes.includes(prefix3)) {
+                return {
+                    tier: 2,
+                    name: "Tier 2 Texas Hub (Moderate Competition)",
+                    baseline: 0.085,
+                    bgClass: "bg-blue-50 text-blue-700 border border-blue-200",
+                    desc: "Mid-sized Texas urban hubs. Standard 8.5% baseline is highly optimized."
+                };
+            } else {
+                return {
+                    tier: 3,
+                    name: "Tier 3 Texas Regional (Lower Competition)",
+                    baseline: 0.075,
+                    bgClass: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+                    desc: "Rural or regional Texas. Easier SEO and lower ad CPCs allow an efficient 7.5% allocation."
+                };
+            }
+        }
+
+        // Formatting utilities
+        function formatMoney(amount) {
+            return '$' + Math.round(amount).toLocaleString('en-US');
+        }
+
+        function cleanInputAndGetNumber(val) {
+            const cleanVal = val.replace(/[^\d]/g, '');
+            return parseInt(cleanVal, 10) || 0;
+        }
+
+        // Live calculator core calculations
+        function calculateBudget() {
+            const rawRev = cleanInputAndGetNumber(revenueInput.value);
+            const selectedProfile = businessSelect.value;
+            const profileConfig = splits[selectedProfile];
+            const zipValue = zipInput.value;
+
+            // Handle showing/hiding custom input box
+            if (selectedProfile === 'custom') {
+                customServiceContainer.classList.remove('hidden');
+            } else {
+                customServiceContainer.classList.add('hidden');
+            }
+
+            // Resolve Zip Code Tier adjustments
+            const marketConfig = getTexasMarketTier(zipValue);
+
+            // Update ZIP Feedback Banner styling
+            zipFeedback.className = `p-3 rounded-xl text-xs font-semibold flex flex-col gap-1 transition-all duration-300 ${marketConfig.bgClass}`;
+            zipFeedback.innerHTML = `<div><strong>${marketConfig.name}</strong></div><div class="opacity-90">${marketConfig.desc}</div>`;
+
+            // Adjust baseline badge labels
+            multiplierBadge.textContent = `${(marketConfig.baseline * 100).toFixed(1)}% TEXAS BASELINE`;
+            annualPercentageLabel.textContent = `${(marketConfig.baseline * 100).toFixed(1)}%`;
+
+            // Perform Calculations (Baseline percentage dynamically modified by ZIP tier)
+            const annualBudget = rawRev * marketConfig.baseline;
+            const monthlyBudget = annualBudget / 12;
+
+            // Render overall numbers
+            monthlyTotalDisplay.innerHTML = `${formatMoney(monthlyBudget)}<span class="text-lg font-normal text-slate-500"> / mo</span>`;
+            annualTotalDisplay.textContent = formatMoney(annualBudget);
+
+            // Channel calculations
+            const seoAmount = monthlyBudget * profileConfig.seo;
+            const searchAmount = monthlyBudget * profileConfig.search;
+            const displayAmount = monthlyBudget * profileConfig.display;
+            const socialAmount = monthlyBudget * profileConfig.social;
+
+            // Determine label description for custom option
+            let currentCustomText = customServiceName.value.trim();
+            let customDescSuffix = currentCustomText ? ` Optimized for ${currentCustomText}.` : "";
+
+            // Render SEO Outputs
+            seoPercentLabel.textContent = `${profileConfig.seo * 100}%`;
+            seoValLabel.textContent = formatMoney(seoAmount);
+            seoDesc.textContent = selectedProfile === 'custom' ? `Organic asset authority.${customDescSuffix}` : profileConfig.desc.seo;
+
+            // Render Search Outputs
+            searchPercentLabel.textContent = `${profileConfig.search * 100}%`;
+            searchValLabel.textContent = formatMoney(searchAmount);
+            searchDesc.textContent = selectedProfile === 'custom' ? `Intent-based acquisition.${customDescSuffix}` : profileConfig.desc.search;
+
+            // Render Social Outputs
+            socialPercentLabel.textContent = `${profileConfig.social * 100}%`;
+            socialValLabel.textContent = formatMoney(socialAmount);
+            socialDesc.textContent = selectedProfile === 'custom' ? `Brand positioning & community.${customDescSuffix}` : profileConfig.desc.social;
+
+            // Render Display Outputs
+            displayPercentLabel.textContent = `${profileConfig.display * 100}%`;
+            displayValLabel.textContent = formatMoney(displayAmount);
+            displayDesc.textContent = selectedProfile === 'custom' ? `Audience follow-up & visual ads.${customDescSuffix}` : profileConfig.desc.display;
+        }
+
+        // Handle typing formatting dynamically
+        revenueInput.addEventListener('input', function(e) {
+            const selectionStart = this.selectionStart;
+            const originalLength = this.value.length;
+            
+            const rawVal = cleanInputAndGetNumber(this.value);
+            
+            if (rawVal === 0) {
+                this.value = '';
+                calculateBudget();
+                return;
+            }
+
+            const formatted = rawVal.toLocaleString('en-US');
+            this.value = formatted;
+
+            // Keep cursor position stable after dynamic formatting injection
+            const newLength = formatted.length;
+            const offset = newLength - originalLength;
+            this.setSelectionRange(selectionStart + offset, selectionStart + offset);
+
+            calculateBudget();
+        });
+
+        // Trigger updates on ZIP code input modifications
+        zipInput.addEventListener('input', function() {
+            // Remove non-numeric inputs from ZIP field
+            this.value = this.value.replace(/[^\d]/g, '');
+            calculateBudget();
+        });
+
+        // Calculate dynamically on profile selection switch
+        businessSelect.addEventListener('change', calculateBudget);
+        
+        // Dynamic feedback injection when custom text changes
+        customServiceName.addEventListener('input', calculateBudget);
+
+        // Run default initialization
+        window.onload = function() {
+            calculateBudget();
+        };
+    </script>
+</body>
+</html>
